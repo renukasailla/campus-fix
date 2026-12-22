@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Department Dashboard - Campus Pix</title>
+</head>
+<body>
+    <h2>Welcome {{ head_name }}</h2>
+    <h3>{{ department }}</h3>
+
+    <a href="{{ url_for('department_logout') }}">Logout</a>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <h2>Student Problems and Requests</h2>
+
+    {% for item in requests %}
+        <hr>
+
+        <h3>Request #{{ item.id }} - {{ item.category }}</h3>
+
+        <p><b>Student:</b> {{ item.student_name }}</p>
+        <p><b>Student ID:</b> {{ item.college_student_id }}</p>
+        <p><b>Type:</b> {{ item.request_type }}</p>
+        <p><b>Problem:</b> {{ item.description }}</p>
+        <p><b>Date:</b> {{ item.created_at }}</p>
+        <p><b>Current Status:</b> {{ item.status }}</p>
+
+        <form method="POST"
+              action="{{ url_for('update_request', request_id=item.id) }}">
+
+            <label>Update Status:</label>
+
+            <select name="status">
+                <option value="Pending"
+                    {% if item.status == 'Pending' %}selected{% endif %}>
+                    Pending
+                </option>
+
+                <option value="In Progress"
+                    {% if item.status == 'In Progress' %}selected{% endif %}>
+                    In Progress
+                </option>
+
+                <option value="Resolved"
+                    {% if item.status == 'Resolved' %}selected{% endif %}>
+                    Resolved
+                </option>
+            </select>
+
+            <br><br>
+
+            <label>Department Response:</label><br>
+
+            <textarea name="response" rows="3" cols="40">{{ item.response or '' }}</textarea>
+
+            <br><br>
+
+            <button type="submit">Update Request</button>
+        </form>
+    {% else %}
+        <p>No requests received yet.</p>
+    {% endfor %}
+</body>
+</html>

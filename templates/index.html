@@ -1,0 +1,39 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Pix</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: #f3f5fa;
+            padding: 60px 20px;
+        }
+        h1 {
+            color: #263c73;
+            font-size: 42px;
+        }
+        p {
+            color: #555;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <h1>📸 Campus Pix</h1>
+    <h2>Jyothishmathi Institute of Technology and Science</h2>
+    <p>Connect • Report Issues • Improve Our Campus</p>
+    <h3>Welcome to Campus Pix!</h3>
+    <br><br>
+<a href="/register">Student Registration</a>
+<br><br>
+<a href="/login">Student Login</a>
+<br><br>
+<a href="{{ url_for('department_login') }}">
+    Department Head Login
+</a>
+</body>
+</html>

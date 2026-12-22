@@ -1,0 +1,35 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Campus Pix Student Dashboard</title>
+</head>
+<body>
+
+<h1>Welcome to Campus Pix!</h1>
+
+<h2>Hello, {{ student.name }} 👋</h2>
+
+<p>Student ID: {{ student.student_id }}</p>
+<p>Department: {{ student.department }}</p>
+
+<hr>
+
+<h2>Campus Services</h2>
+
+<a href="/submit-request">
+    <button>Report Issue / Submit Event Request</button>
+</a>
+
+<br><br>
+
+<a href="/my-requests">
+    <button>View My Requests</button>
+</a>
+
+<br><br>
+
+<a href="/logout">Logout</a>
+
+</body>
+</html>

@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Requests - Campus Pix</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+            background-color: #f5f5f5;
+        }
+
+        h2 {
+            color: #333;
+        }
+
+        .request-card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+        }
+
+        .status {
+            font-weight: bold;
+            color: #087443;
+        }
+
+        .response {
+            background: #eef7ff;
+            padding: 12px;
+            border-radius: 6px;
+        }
+
+        a {
+            text-decoration: none;
+            color: blue;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>My Submitted Requests</h2>
+
+    <a href="{{ url_for('student_dashboard') }}">
+        Back to Dashboard
+    </a>
+
+    <hr>
+
+    {% if requests %}
+
+        {% for item in requests %}
+
+            <div class="request-card">
+
+                <h3>Request #{{ item.id }}</h3>
+
+                <p>
+                    <b>Request Type:</b>
+                    {{ item.request_type }}
+                </p>
+
+                <p>
+                    <b>Category:</b>
+                    {{ item.category }}
+                </p>
+
+                <p>
+                    <b>Description:</b>
+                    {{ item.description }}
+                </p>
+
+                <p>
+                    <b>Assigned Department:</b>
+                    {{ item.assigned_department }}
+                </p>
+
+                <p class="status">
+                    <b>Status:</b>
+                    {{ item.status }}
+                </p>
+
+                <div class="response">
+                    <b>Department Response:</b>
+
+                    <p>
+                        {{ item.response or 'No response yet' }}
+                    </p>
+                </div>
+
+                <p>
+                    <b>Submitted At:</b>
+                    {{ item.created_at }}
+                </p>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>You have not submitted any requests yet.</p>
+
+    {% endif %}
+
+</body>
+</html>
